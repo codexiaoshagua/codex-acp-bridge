@@ -1,0 +1,24 @@
+{
+  "agents": [
+    {
+      "id": "acp-codex-bridge",
+      "name": "Codex (bridge)",
+      "command": "python",
+      "args": [
+        "/path/to/codex_acp_bridge.py",
+        "--provider", "deepseek",
+        "--model", "deepseek-chat",
+        "--panel-port", "0"
+      ],
+      "env": {
+        "CODEX_TRANSFER_KEY": "local-transfer-key"
+      },
+      "enabled": true,
+      "description": "Codex app-server via the generic ACP bridge",
+      "avatar_text": "CX",
+      "avatar_color": "#10A37F",
+      "preset": "codex",
+      "working_dir": "/path/to/your/project"
+    }
+  ]
+}

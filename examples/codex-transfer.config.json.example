@@ -1,0 +1,55 @@
+{
+  "_comment": [
+    "codex-transfer 配置示例",
+    "",
+    "作用：把 codex 发出的 Responses API 请求转换成 Chat Completions 请求，",
+    "     以便对接 DeepSeek 官方 API 或其他标准 OpenAI 兼容服务。",
+    "",
+    "安装：npm install -g @classicicn/codex-transfer",
+    "启动：codex-transfer --config ./codex-transfer.config.json",
+    "",
+    "本示例对接 DeepSeek 官方 API。换成其他服务时，",
+    "只需修改 upstream / apiKey / modelMap 三处。"
+  ],
+
+  "port": 4444,
+
+  "upstream": "https://api.deepseek.com/v1",
+
+  "apiKey": "REPLACE_WITH_YOUR_API_KEY",
+
+  "reasoningEffort": true,
+
+  "modelMap": {
+    "*": "deepseek-chat"
+  },
+
+  "_notes": {
+    "port": [
+      "本地监听端口，可自行修改，但需与 codex config.toml 里",
+      "对应 provider 的 base_url 保持一致。"
+    ],
+    "apiKey": [
+      "填入你在 DeepSeek 控制台创建的 API Key。",
+      "安全建议：不要把这个文件提交到版本库。",
+      "推荐做法是通过环境变量注入，并在 .gitignore 中排除本文件。"
+    ],
+    "reasoningEffort": [
+      "true  = 把 codex 的推理强度转发给上游",
+      "false = 丢弃推理强度字段",
+      "",
+      "实测行为（@classicicn/codex-transfer 0.4.1）：",
+      "  开启时 low / medium / high / ultra 都会被映射为 reasoning_effort='high'，",
+      "  只有 effort='none' 会被翻译成 thinking={type:'disabled'}。",
+      "  也就是说中间档位会被压平成同一档。",
+      "",
+      "如果上游不接受 reasoning_effort 或 thinking 字段（例如返回 400），",
+      "把这里改成 false 即可。"
+    ],
+    "modelMap": [
+      "把 codex 侧请求的模型名映射为上游真实模型名。",
+      "\"*\" 表示通配：任何模型名都映射到 deepseek-chat。",
+      "如需使用推理模型，可改为 deepseek-reasoner。"
+    ]
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "_comment": [
+    "模型目录（可选）。用于让 ACP 客户端的 UI 正确显示模型名与推理档位。",
+    "",
+    "是否必需：不是。不配置 model_catalog_json 时，自定义模型依然能正常",
+    "发起请求和调用工具；只是 UI 里的模型显示名、推理档位选项可能不准。",
+    "",
+    "配置方式（在 codex config.toml 里）：",
+    "  model_catalog_json = \"~/.codex/model-catalog.json\"",
+    "",
+    "字段依据 codex-cli 0.172.0 实测，不同版本可能存在差异。"
+  ],
+
+  "models": [
+    {
+      "slug": "deepseek-chat",
+      "display_name": "DeepSeek Chat",
+      "description": "General purpose chat model from the official DeepSeek API.",
+      "default_reasoning_level": "medium",
+      "supported_reasoning_levels": [
+        {
+          "effort": "low",
+          "description": "Fast responses with lighter reasoning"
+        },
+        {
+          "effort": "medium",
+          "description": "Balances speed and reasoning depth"
+        },
+        {
+          "effort": "high",
+          "description": "Greater reasoning depth for complex problems"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 1
+    },
+    {
+      "slug": "deepseek-reasoner",
+      "display_name": "DeepSeek Reasoner",
+      "description": "Reasoning-focused model from the official DeepSeek API.",
+      "default_reasoning_level": "high",
+      "supported_reasoning_levels": [
+        {
+          "effort": "medium",
+          "description": "Balances speed and reasoning depth"
+        },
+        {
+          "effort": "high",
+          "description": "Greater reasoning depth for complex problems"
+        }
+      ],
+      "shell_type": "unified_exec",
+      "visibility": "list",
+      "supported_in_api": true,
+      "priority": 2
+    }
+  ]
+}

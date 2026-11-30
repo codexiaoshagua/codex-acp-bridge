@@ -1,0 +1,72 @@
+# ---------------------------------------------------------------------------
+# codex config.toml 示例 —— 接入 DeepSeek 官方 API
+#
+# 放置位置：
+#   Windows:       C:\Users\<you>\.codex\config.toml
+#   macOS / Linux: ~/.codex/config.toml
+#
+# 背景：
+#   codex 的 wire_api 只接受 "responses"（OpenAI Responses API 形态），
+#   "chat" 已被上游废弃。DeepSeek 官方 API 提供的是 Chat Completions
+#   （https://api.deepseek.com/v1/chat/completions），两者协议形态不同，
+#   因此需要一个协议转换组件。
+#
+#   本示例使用开源组件 @classicicn/codex-transfer 完成该转换：
+#       npm install -g @classicicn/codex-transfer
+#       codex-transfer --config ./codex-transfer.config.json
+#
+#   该组件默认监听 http://127.0.0.1:4444/v1 （可在其配置中修改 port）。
+#
+#   如果你的服务商直接提供 /v1/responses 接口，则无需转换组件，
+#   把下面的 base_url 直接指向服务商地址即可。
+# ---------------------------------------------------------------------------
+
+# 默认模型。会被 ACP 桥的 --model 参数覆盖。
+model = "deepseek-chat"
+
+# 默认 provider。会被 ACP 桥的 --provider 参数覆盖。
+model_provider = "deepseek"
+
+# 推理强度。可选值：none / low / medium / high / xhigh / ultra
+# 留空或注释掉 = 不发送该字段，完全交给服务商默认行为。
+# 注意：不同服务商对 reasoning_effort 字段的接受度不同，
+#       保守做法是先保持注释，确认可用后再按需开启。
+# model_reasoning_effort = "medium"
+
+# 可选：自定义模型目录（影响客户端 UI 里显示的模型名与推理档位）。
+# 不是必需项。不配置时自定义模型依然可以正常请求与调用工具，
+# 只是 UI 中的模型名称/档位显示不准确。
+# model_catalog_json = "~/.codex/model-catalog.json"
+
+# ---------------------------------------------------------------------------
+# provider 定义
+# ---------------------------------------------------------------------------
+[model_providers.deepseek]
+name = "DeepSeek"
+base_url = "http://127.0.0.1:4444/v1"
+wire_api = "responses"
+# 该变量名可自行命名，只要与转换组件配置中的 apiKey 一致即可。
+# 真正的 DeepSeek API Key 填写在 codex-transfer 的配置文件中，
+# 或通过环境变量注入，不要写在本文件里。
+env_key = "CODEX_TRANSFER_KEY"
+
+# ---------------------------------------------------------------------------
+# 如果你的服务商直接提供 Responses API，改用下面这段：
+# （注意：DeepSeek 官方 API 目前只提供 Chat Completions，不属于此类，
+#   仍需上面的转换组件。）
+# ---------------------------------------------------------------------------
+# [model_providers.your-provider]
+# name = "Your Provider"
+# base_url = "https://api.your-provider.com/v1"
+# wire_api = "responses"
+# env_key = "YOUR_PROVIDER_API_KEY"
+
+# ---------------------------------------------------------------------------
+# 可选：MCP servers
+# 如果不用 MCP，整段删掉即可。
+# ---------------------------------------------------------------------------
+# [mcp_servers.my-tool]
+# command = "python"
+# args = ["/path/to/server.py"]
+# startup_timeout_sec = 30
+# tool_timeout_sec = 60
